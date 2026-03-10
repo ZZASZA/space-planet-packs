@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0e17;
+  color: #e5e7eb;
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4f46e5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Starfield canvas layer */
+.starfield-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glass card effect */
+@layer components {
+  .glass-card {
+    @apply bg-space-800/60 backdrop-blur-md border border-white/10 rounded-xl;
+  }
+
+  .glow-button {
+    @apply bg-nebula-500 hover:bg-nebula-400 text-white font-semibold py-3 px-6 rounded-lg
+           transition-all duration-300 shadow-[0_0_15px_rgba(99,102,241,0.4)]
+           hover:shadow-[0_0_25px_rgba(99,102,241,0.7)];
+  }
+
+  .glow-button-sm {
+    @apply bg-nebula-500 hover:bg-nebula-400 text-white font-medium py-2 px-4 rounded-lg text-sm
+           transition-all duration-300 shadow-[0_0_10px_rgba(99,102,241,0.3)]
+           hover:shadow-[0_0_20px_rgba(99,102,241,0.6)];
+  }
+
+  .tag-pill {
+    @apply inline-block bg-cosmic-500/20 text-cosmic-400 text-xs px-2.5 py-1 rounded-full
+           border border-cosmic-500/30;
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
