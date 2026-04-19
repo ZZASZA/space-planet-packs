@@ -1,19 +1,15 @@
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
-import StarfieldBackground from './StarfieldBackground'
 
 export default function Layout() {
   return (
-    <>
-      <StarfieldBackground />
-      <div className="relative z-10 flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-1 pt-16">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className="min-h-screen bg-gradient-mesh">
+      <Header />
+      <main className="pt-24 pb-8">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   )
 }

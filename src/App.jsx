@@ -1,27 +1,41 @@
-import { Routes, Route } from 'react-router-dom'
-import { FilterProvider } from './contexts/FilterContext'
-import { UserDataProvider } from './contexts/UserDataContext'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { LanguageProvider } from './contexts/LanguageContext'
+import { AuthProvider } from './contexts/AuthContext'
+import { GameDataProvider } from './contexts/GameDataContext'
 import Layout from './components/layout/Layout'
 import HomePage from './pages/HomePage'
-import BrowsePage from './pages/BrowsePage'
-import DetailPage from './pages/DetailPage'
-import SubmitPage from './pages/SubmitPage'
 import AdminPage from './pages/AdminPage'
 
-export default function App() {
+// 下载页面组件（复用首页的 LatestVersion）
+import LatestVersion from './components/home/LatestVersion'
+import ReviewsSection from './components/home/ReviewsSection'
+
+function DownloadPage() {
   return (
-    <UserDataProvider>
-      <FilterProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/browse" element={<BrowsePage />} />
-            <Route path="/pack/:id" element={<DetailPage />} />
-            <Route path="/submit" element={<SubmitPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-          </Route>
-        </Routes>
-      </FilterProvider>
-    </UserDataProvider>
+    <div className="pt-8">
+      <LatestVersion />
+      <ReviewsSection />
+    </div>
   )
 }
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AuthProvider>
+        <GameDataProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/download" element={<DownloadPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </GameDataProvider>
+      </AuthProvider>
+    </LanguageProvider>
+  )
+}
+
+export default App

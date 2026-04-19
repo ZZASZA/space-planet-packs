@@ -1,75 +1,88 @@
-import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Rocket, Menu, X } from 'lucide-react'
-
-const navLinks = [
-  { to: '/', label: '首页' },
-  { to: '/browse', label: '浏览扩展包' },
-  { to: '/submit', label: '提交扩展包' },
-  { to: '/admin', label: '管理后台' },
-]
+import { useLanguage } from '../../contexts/LanguageContext'
+import { useAuth } from '../../contexts/AuthContext'
+import { Home, Download, Settings, LogOut, Globe, Rocket } from 'lucide-react'
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const { t, language, toggleLanguage } = useLanguage()
+  const { isAuthenticated, logout } = useAuth()
   const location = useLocation()
 
+  const navItems = [
+    { path: '/', label: t.nav.home, icon: Home },
+    { path: '/download', label: t.nav.download, icon: Download },
+  ]
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-space-900/80 backdrop-blur-lg border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <Rocket className="w-6 h-6 text-nebula-400 group-hover:text-nebula-300 transition-colors" />
-            <span className="text-lg font-bold bg-gradient-to-r from-nebula-400 to-cosmic-400 bg-clip-text text-transparent">
-              星际扩展包中心
-            </span>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <div className="mx-4 mt-4">
+        <nav className="glass-card px-6 py-3">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <Link to="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <Rocket className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-bold text-slate-800 hidden sm:block">
+                SFS-SDSA
+              </span>
+            </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`text-sm font-medium transition-colors ${
-                  location.pathname === link.to
-                    ? 'text-nebula-400'
-                    : 'text-gray-400 hover:text-white'
-                }`}
+            <div className="flex items-center gap-1">
+              {navItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    location.pathname === item.path
+                      ? 'bg-indigo-500/10 text-indigo-600'
+                      : 'text-slate-600 hover:bg-white/50 hover:text-slate-800'
+                  }`}
+                >
+                  <item.icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{item.label}</span>
+                </Link>
+              ))}
+
+              <button
+                onClick={toggleLanguage}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-white/50 transition-all"
               >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+                <Globe className="w-4 h-4" />
+                <span className="uppercase">{language}</span>
+              </button>
 
-          {/* Mobile menu button */}
-          <button
-            className="md:hidden text-gray-400 hover:text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Nav */}
-        {mobileOpen && (
-          <nav className="md:hidden pb-4 border-t border-white/5 mt-2 pt-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileOpen(false)}
-                className={`block py-2 text-sm font-medium transition-colors ${
-                  location.pathname === link.to
-                    ? 'text-nebula-400'
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        )}
+              {isAuthenticated ? (
+                <div className="flex items-center gap-1 ml-2">
+                  <Link
+                    to="/admin"
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      location.pathname === '/admin'
+                        ? 'bg-indigo-500/10 text-indigo-600'
+                        : 'text-slate-600 hover:bg-white/50 hover:text-slate-800'
+                    }`}
+                  >
+                    <Settings className="w-4 h-4" />
+                    <span className="hidden sm:inline">{t.nav.admin}</span>
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="p-2 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-500 transition-all"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  to="/admin"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-white/50 hover:text-slate-800 transition-all ml-2"
+                >
+                  <Settings className="w-4 h-4" />
+                  <span className="hidden sm:inline">{t.nav.admin}</span>
+                </Link>
+              )}
+            </div>
+          </div>
+        </nav>
       </div>
     </header>
   )
